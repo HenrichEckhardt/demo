@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raiffeisen Bank România - Customer 360 CRM Mockup</title>
+<style>
+  :root{
+    --rb-yellow:#FFE600;
+    --rb-yellow-soft:#FFF7B3;
+    --rb-black:#1E1E1E;
+    --rb-darker:#2B2B2B;
+    --rb-bg:#F5F5F2;
+    --rb-panel:#ffffff;
+    --rb-border:#dedcd2;
+    --rb-text:#262626;
+    --rb-muted:#6f6d66;
+    --rb-red:#c53b3b;
+    --rb-amber:#9a6a00;
+    --rb-success:#2f855a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial, Helvetica, sans-serif;color:var(--rb-text);background:var(--rb-bg)}
+  .topbar{height:58px;background:var(--rb-black);color:#fff;display:flex;align-items:center;gap:18px;padding:0 22px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .brand img{height:30px;background:var(--rb-yellow);padding:4px 8px;border-radius:3px}
+  .top-search{flex:1;max-width:560px;background:#333;border:1px solid #444;border-radius:6px;color:#ddd;padding:10px 13px;font-size:13px}
+  .top-actions{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:13px;color:#ddd}
+  .layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 58px)}
+  .sidebar{background:var(--rb-darker);color:#d8d8d8;padding:18px 0}
+  .side-title{padding:0 18px 10px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#a3a3a3}
+  .nav-item{padding:11px 18px;font-size:13px;display:flex;align-items:center;gap:10px;border-left:3px solid transparent}
+  .nav-item.active{background:#3a3a3a;border-left-color:var(--rb-yellow);color:#fff;font-weight:700}
+  .nav-item .dot{width:8px;height:8px;border-radius:50%;background:#777}
+  .nav-item.active .dot{background:var(--rb-yellow)}
+  main{padding:20px 24px 30px}
+  .breadcrumb{font-size:12px;color:var(--rb-muted);margin-bottom:10px}
+  .record-header{background:var(--rb-panel);border:1px solid var(--rb-border);border-top:4px solid var(--rb-yellow);border-radius:8px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .record-title h1{margin:0 0 6px;font-size:22px;font-weight:600}
+  .record-title .sub{font-size:13px;color:var(--rb-muted)}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{padding:6px 9px;border-radius:13px;font-size:11px;font-weight:700;background:#f1f0ea;color:#444;border:1px solid #dedcd2}
+  .badge.urgent{background:#fdeaea;color:var(--rb-red);border-color:#f1c2c2}
+  .badge.normal{background:var(--rb-yellow-soft);color:#5a4b00;border-color:#efe08a}
+  .badge.verified{background:#e9f5ee;color:#246b45;border-color:#c9e6d5}
+  .badge.failed{background:#fdeaea;color:var(--rb-red);border-color:#f1c2c2}
+  .grid{display:grid;grid-template-columns:1.45fr .75fr;gap:18px;margin-top:18px}
+  .card{background:var(--rb-panel);border:1px solid var(--rb-border);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}
+  .card-title{padding:13px 16px;font-size:13px;font-weight:700;border-bottom:1px solid var(--rb-border);background:#fcfcfa}
+  .card-body{padding:16px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .field label{display:block;font-size:11px;color:var(--rb-muted);margin-bottom:5px}
+  .value{min-height:34px;padding:8px 10px;border:1px solid #d6d4cc;border-radius:4px;background:#fff;font-size:13px}
+  .value.readonly{background:#f8f8f5}
+  .full{grid-column:1/-1}
+  .desc{line-height:1.45;min-height:84px}
+  .section-gap{margin-top:18px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:10px 8px;border-bottom:1px solid #e6e4dc;text-align:left}
+  th{font-size:11px;color:var(--rb-muted);font-weight:700;background:#fcfcfa}
+  .pill{display:inline-block;padding:3px 7px;border-radius:10px;background:#f1f0ea;font-size:10px;font-weight:700}
+  .pill.voice{background:#e7f0ff;color:#305b98}
+  .pill.card{background:var(--rb-yellow-soft);color:#5a4b00}
+  .pill.digital{background:#e9f6ee;color:#2f6f48}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  button{border:1px solid var(--rb-black);background:var(--rb-black);color:var(--rb-yellow);padding:8px 12px;border-radius:4px;font-size:12px;cursor:pointer;font-weight:700}
+  button.secondary{background:white;color:var(--rb-black)}
+  .context{background:#fffbe0;border:1px solid #efe08a;border-radius:6px;padding:12px;font-size:12px;line-height:1.55}
+  .context strong{color:#3d3500}
+  .footer-note{margin-top:16px;color:var(--rb-muted);font-size:11px;text-align:right}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><img src="https://www.raiffeisen.ro/content/dam/rbi/common/logos/Raiffeisen%20Bank.svg" alt="Raiffeisen Bank"> Customer 360</div>
+    <input class="top-search" value="Search customers, cards, accounts, interactions..." aria-label="Search">
+    <div class="top-actions"><span>Raiffeisen Bank România Contact Center</span><span>Demo Agent</span><span>⚙</span></div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">Workspace</div>
+      <div class="nav-item active"><span class="dot"></span> Customer 360</div>
+      <div class="nav-item"><span class="dot"></span> Service requests</div>
+      <div class="nav-item"><span class="dot"></span> Cards</div>
+      <div class="nav-item"><span class="dot"></span> Accounts</div>
+      <div class="nav-item"><span class="dot"></span> Interactions</div>
+      <div class="nav-item"><span class="dot"></span> Knowledge</div>
+      <div class="side-title" style="margin-top:20px">Administration</div>
+      <div class="nav-item"><span class="dot"></span> SLAs</div>
+      <div class="nav-item"><span class="dot"></span> Assignment</div>
+    </aside>
+
+    <main>
+      <div class="breadcrumb">Raiffeisen Bank România / Customer 360 / <span id="crumbCustomer">100245</span></div>
+
+      <section class="record-header">
+        <div class="record-title">
+          <h1><span id="customerName">Andrei Popescu</span> · <span id="customerIdHeader">100245</span></h1>
+          <div class="sub">CRM contact <span id="crmContactId">CRM-RO-100245</span> · Retail customer · Updated a few minutes ago</div>
+        </div>
+        <div class="badges">
+          <span class="badge" id="authBadge">SMS verification: VERIFIED</span>
+          <span class="badge" id="priorityBadge">Priority: URGENT</span>
+          <span class="badge">Source: Genesys Cloud</span>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div>
+          <section class="card">
+            <div class="card-title">Service request from the virtual assistant</div>
+            <div class="card-body">
+              <div class="fields">
+                <div class="field">
+                  <label>Detected intent</label>
+                  <div class="value readonly" id="intent">LOST_STOLEN_CARD</div>
+                </div>
+                <div class="field">
+                  <label>Transfer reason</label>
+                  <div class="value readonly" id="escalationReason">CUSTOMER_REQUESTED_AGENT</div>
+                </div>
+                <div class="field">
+                  <label>Card</label>
+                  <div class="value readonly" id="card">Platinum credit card •••• 7315</div>
+                </div>
+                <div class="field">
+                  <label>Card block reference</label>
+                  <div class="value readonly" id="blockRef">BLK-482190</div>
+                </div>
+                <div class="field">
+                  <label>Replacement card reference</label>
+                  <div class="value readonly" id="reissueRef">RE-771204</div>
+                </div>
+                <div class="field">
+                  <label>Other service reference</label>
+                  <div class="value readonly" id="serviceRef">-</div>
+                </div>
+                <div class="field full">
+                  <label>Customer request</label>
+                  <div class="value" id="request">Customer lost their credit card and wants it blocked.</div>
+                </div>
+                <div class="field full">
+                  <label>Actions completed by the virtual assistant</label>
+                  <div class="value desc" id="actions">Customer verified by SMS; Platinum credit card ending 7315 blocked as lost, reference BLK-482190; replacement ordered to registered address, reference RE-771204</div>
+                </div>
+                <div class="field full">
+                  <label>Handover summary</label>
+                  <div class="value desc" id="summary">Andrei Popescu called about a lost Platinum credit card. He passed SMS verification. The card was blocked and a replacement ordered. He asked to speak to a specialist about recent transactions.</div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button onclick="showToast('Service request saved')">Save</button>
+                <button class="secondary" onclick="showToast('Note added')">Add note</button>
+                <button class="secondary" onclick="showToast('Fraud check opened')">Open fraud check</button>
+                <button class="secondary" onclick="showToast('Follow-up task created')">Create follow-up</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card section-gap">
+            <div class="card-title">Interaction history</div>
+            <div class="card-body" style="padding:0">
+              <table>
+                <thead>
+                  <tr><th>Type</th><th>Reference</th><th>Reason</th><th>Outcome</th><th>Channel</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="pill voice">Interaction</span></td>
+                    <td id="interactionIdTable">GC-RBRO-DEMO-1001</td>
+                    <td id="intentTable">LOST_STOLEN_CARD</td>
+                    <td>Transferred to Raiffeisen Bank specialist</td>
+                    <td>Voice</td>
+                  </tr>
+                  <tr>
+                    <td><span class="pill card">Card</span></td>
+                    <td>REQ-000731</td>
+                    <td>Contactless limit question</td>
+                    <td>Resolved by virtual assistant</td>
+                    <td>Voice</td>
+                  </tr>
+                  <tr>
+                    <td><span class="pill digital">Smart Mobile</span></td>
+                    <td>MSG-000219</td>
+                    <td>Smart Mobile login help</td>
+                    <td>Resolved</td>
+                    <td>Web messaging</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div>
+          <section class="card">
+            <div class="card-title">Genesys Cloud context</div>
+            <div class="card-body">
+              <div class="context">
+                <strong>Interaction ID</strong><br><span id="interactionId">GC-RBRO-DEMO-1001</span><br><br>
+                <strong>Correlation ID</strong><br><span id="correlationId">RBRO-CORR-10001</span><br><br>
+                <strong>SMS verification</strong><br><span id="authStatus">VERIFIED</span><br><br>
+                <strong>Transfer priority</strong><br><span id="priority">URGENT</span><br><br>
+                <strong>Routing</strong><br>Queue Raiffeisen Bank · intent + priority
+              </div>
+            </div>
+          </section>
+
+          <section class="card section-gap">
+            <div class="card-title">Banking relationship</div>
+            <div class="card-body">
+              <div class="fields" style="grid-template-columns:1fr">
+                <div class="field">
+                  <label>Current account IBAN</label>
+                  <div class="value readonly" id="iban">RO54 RZBR 0000 0600 1234 5678</div>
+                </div>
+                <div class="field">
+                  <label>Registered mobile</label>
+                  <div class="value readonly" id="phone">+420602370565</div>
+                </div>
+                <div class="field">
+                  <label>Email</label>
+                  <div class="value readonly" id="email">andrei.popescu@example.ro</div>
+                </div>
+                <div class="field">
+                  <label>Smart Mobile</label>
+                  <div class="value readonly" id="smartMobile">LOCKED</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card section-gap">
+            <div class="card-title">Knowledge recommendations</div>
+            <div class="card-body">
+              <div style="font-size:12px;line-height:1.5">
+                <strong>Lost or stolen card: block and replacement</strong><br>
+                <span style="color:var(--rb-muted)">Cards procedure · 94% relevance</span>
+                <hr style="border:0;border-top:1px solid #e6e4dc;margin:12px 0">
+                <strong>Smart Mobile activation and unlock</strong><br>
+                <span style="color:var(--rb-muted)">Digital banking guide · 81% relevance</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="footer-note">Raiffeisen Bank România demo mockup only — not connected to a production CRM or banking system.</div>
+    </main>
+  </div>
+
+  <div id="toast" style="position:fixed;right:22px;bottom:22px;background:#1E1E1E;color:#FFE600;padding:10px 14px;border-radius:5px;font-size:12px;display:none;box-shadow:0 3px 10px rgba(0,0,0,.22);z-index:99;"></div>
+
+<script>
+function qp(name, fallback){
+  const p = new URLSearchParams(window.location.search);
+  const v = p.get(name);
+  return v === null || v === "" ? fallback : v;
+}
+function setText(id, value){
+  const e = document.getElementById(id);
+  if(e) e.textContent = value;
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',1600);
+}
+function groupIban(v){ return v.replace(/\s+/g,'').replace(/(.{4})/g,'$1 ').trim(); }
+
+const d = {
+  customerId: qp('customer_id','100245'),
+  firstName: qp('customer_first_name','Andrei'),
+  lastName: qp('customer_last_name','Popescu'),
+  crmContactId: qp('crm_contact_id','CRM-RO-100245'),
+  phone: qp('customer_phone','+420602370565'),
+  email: qp('customer_email','andrei.popescu@example.ro'),
+  iban: qp('iban','RO54RZBR0000060012345678'),
+  cardType: qp('card_type','Platinum credit card'),
+  cardLast4: qp('card_last4','7315'),
+  smartMobile: qp('smart_mobile_status','LOCKED'),
+  authStatus: qp('authentication_status','VERIFIED'),
+  intent: qp('detected_intent','LOST_STOLEN_CARD'),
+  request: qp('customer_request','Customer lost their credit card and wants it blocked.'),
+  actions: qp('actions_completed','Customer verified by SMS; Platinum credit card ending 7315 blocked as lost, reference BLK-482190; replacement ordered to registered address, reference RE-771204'),
+  blockRef: qp('card_block_reference','BLK-482190'),
+  reissueRef: qp('card_reissue_reference','RE-771204'),
+  serviceRef: qp('service_request_reference','-'),
+  escalationReason: qp('escalation_reason','CUSTOMER_REQUESTED_AGENT'),
+  priority: qp('transfer_priority','URGENT'),
+  summary: qp('conversation_summary','Andrei Popescu called about a lost Platinum credit card. He passed SMS verification. The card was blocked and a replacement ordered. He asked to speak to a specialist about recent transactions.'),
+  interactionId: qp('conversation_id','GC-RBRO-DEMO-1001'),
+  correlationId: qp('correlation_id','RBRO-CORR-10001')
+};
+
+const fullName = (d.firstName + ' ' + d.lastName).trim();
+setText('crumbCustomer', d.customerId);
+setText('customerIdHeader', d.customerId);
+setText('customerName', fullName || 'Unidentified caller');
+setText('crmContactId', d.crmContactId);
+setText('phone', d.phone);
+setText('email', d.email);
+setText('iban', groupIban(d.iban));
+setText('card', d.cardType + ' •••• ' + d.cardLast4);
+setText('smartMobile', d.smartMobile);
+setText('authStatus', d.authStatus);
+setText('intent', d.intent);
+setText('intentTable', d.intent);
+setText('request', d.request);
+setText('actions', d.actions);
+setText('blockRef', d.blockRef);
+setText('reissueRef', d.reissueRef);
+setText('serviceRef', d.serviceRef);
+setText('escalationReason', d.escalationReason);
+setText('priority', d.priority);
+setText('summary', d.summary);
+setText('interactionId', d.interactionId);
+setText('interactionIdTable', d.interactionId);
+setText('correlationId', d.correlationId);
+
+const auth = document.getElementById('authBadge');
+auth.textContent = 'SMS verification: ' + d.authStatus;
+auth.classList.add(d.authStatus === 'VERIFIED' ? 'verified' : 'failed');
+const pr = document.getElementById('priorityBadge');
+pr.textContent = 'Priority: ' + d.priority;
+pr.classList.add(d.priority === 'URGENT' ? 'urgent' : 'normal');
+</script>
+</body>
+</html>
