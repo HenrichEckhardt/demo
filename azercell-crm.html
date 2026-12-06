@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Azercell — Subscriber 360 (demo)</title>
 <style>
-  :root{--brand:#702BAA;--brand-soft:#E8DDF5;--dark:#315EA8;--darker:#24345a;--bg:#f4f6fb;--panel:#fff;--border:#d9deea;--text:#1f2937;--muted:#6b7280;--red:#c53b3b;}
+  :root{--brand:#702BAA;--brand-soft:#E8DDF5;--dark:#315EA8;--darker:#f0f4fa;--bg:#f7f8fc;--panel:#fff;--border:#d9deea;--text:#1f2937;--muted:#6b7280;--red:#c53b3b;}
   *{box-sizing:border-box}
   body{margin:0;font-family:Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
   .topbar{height:58px;background:linear-gradient(90deg,var(--brand),var(--dark));color:#fff;display:flex;align-items:center;gap:18px;padding:0 22px}
@@ -14,9 +14,9 @@
   .top-search{flex:1;max-width:520px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:6px;color:#fff;padding:10px 13px;font-size:13px}
   .top-search::placeholder{color:rgba(255,255,255,.75)}
   .layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 58px)}
-  .sidebar{background:var(--darker);color:#e5e7eb;padding:18px 0}
-  .nav-item{padding:11px 18px;font-size:13px;border-left:3px solid transparent}
-  .nav-item.active{background:rgba(255,255,255,.08);border-left-color:var(--brand-soft);font-weight:700}
+  .sidebar{background:var(--darker);color:var(--text);padding:18px 0;border-right:1px solid var(--border)}
+  .nav-item{padding:11px 18px;font-size:13px;border-left:3px solid transparent;color:#4b5563}
+  .nav-item.active{background:var(--brand-soft);border-left-color:var(--brand);color:var(--brand);font-weight:700}
   main{padding:20px 24px 30px}
   .record-header{background:var(--panel);border:1px solid var(--border);border-top:4px solid var(--brand);border-radius:8px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start}
   .record-title h1{margin:0 0 6px;font-size:22px}
