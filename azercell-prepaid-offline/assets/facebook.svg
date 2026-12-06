@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 800 800" style="enable-background:new 0 0 800 800;" xml:space="preserve">
+<style type="text/css">
+	.st0{clip-path:url(#SVGID_2_);}
+	.st1{fill:url(#SVGID_3_);}
+	.st2{fill:#FFFFFF;}
+</style>
+<g>
+	<defs>
+		<circle id="SVGID_1_" cx="395.91" cy="405.53" r="365.53"/>
+	</defs>
+	<clipPath id="SVGID_2_">
+		<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+	</clipPath>
+	<g class="st0">
+		
+			<radialGradient id="SVGID_3_" cx="-496.3385" cy="592.7451" r="1.0409" gradientTransform="matrix(800 0 0 800 397215 -473399)" gradientUnits="userSpaceOnUse">
+			<stop  offset="0" style="stop-color:#4890CD"/>
+			<stop  offset="0.6" style="stop-color:#7E57A4"/>
+			<stop  offset="0.9" style="stop-color:#F05481"/>
+			<stop  offset="1" style="stop-color:#F37063"/>
+		</radialGradient>
+		<path class="st1" d="M395.94,40C182.73,40,17.42,196.23,17.42,407.16c0,110.34,45.23,205.73,118.86,271.59
+			c6.15,5.49,9.94,13.25,10.13,21.58l2.08,67.38c0.51,16.72,14.48,29.85,31.19,29.34c3.9-0.12,7.73-0.99,11.3-2.56l75.14-33.12
+			c6.34-2.84,13.53-3.31,20.25-1.51c34.54,9.46,71.26,14.57,109.58,14.57c213.2,0,378.52-156.23,378.52-367.16S609.14,40,395.94,40z
+			"/>
+		<path class="st2" d="M168.63,514.57l111.19-176.39c16.71-26.53,51.77-34.49,78.3-17.78c1.31,0.83,2.59,1.71,3.84,2.64l88.48,66.34
+			c8.12,6.08,19.27,6.04,27.35-0.09l119.42-90.66c15.9-12.11,36.72,7,26.12,23.94l-111.28,176.3
+			c-16.71,26.53-51.77,34.49-78.3,17.78c-1.31-0.83-2.59-1.71-3.84-2.64l-88.48-66.34c-8.12-6.08-19.27-6.04-27.35,0.09
+			l-119.42,90.66C178.76,550.53,157.94,531.51,168.63,514.57L168.63,514.57z"/>
+	</g>
+</g>
+</svg>
