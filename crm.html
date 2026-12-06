@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azercell — Subscriber 360 (demo)</title>
+<style>
+  :root{--brand:#702BAA;--brand-soft:#E8DDF5;--dark:#315EA8;--darker:#24345a;--bg:#f4f6fb;--panel:#fff;--border:#d9deea;--text:#1f2937;--muted:#6b7280;--red:#c53b3b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+  .topbar{height:58px;background:linear-gradient(90deg,var(--brand),var(--dark));color:#fff;display:flex;align-items:center;gap:18px;padding:0 22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand img{height:32px;background:#fff;padding:4px 8px;border-radius:6px}
+  .top-search{flex:1;max-width:520px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:6px;color:#fff;padding:10px 13px;font-size:13px}
+  .top-search::placeholder{color:rgba(255,255,255,.75)}
+  .layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 58px)}
+  .sidebar{background:var(--darker);color:#e5e7eb;padding:18px 0}
+  .nav-item{padding:11px 18px;font-size:13px;border-left:3px solid transparent}
+  .nav-item.active{background:rgba(255,255,255,.08);border-left-color:var(--brand-soft);font-weight:700}
+  main{padding:20px 24px 30px}
+  .record-header{background:var(--panel);border:1px solid var(--border);border-top:4px solid var(--brand);border-radius:8px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start}
+  .record-title h1{margin:0 0 6px;font-size:22px}
+  .badge{padding:6px 9px;border-radius:13px;font-size:11px;font-weight:700;background:#f3f4f6;border:1px solid var(--border);margin-left:6px}
+  .badge.urgent{background:#fdeaea;color:var(--red)}
+  .badge.normal{background:var(--brand-soft)}
+  .grid{display:grid;grid-template-columns:1.45fr .85fr;gap:18px;margin-top:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:8px}
+  .card-title{padding:13px 16px;font-size:13px;font-weight:700;border-bottom:1px solid var(--border);background:#fafbff}
+  .card-body{padding:16px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+  .value{min-height:34px;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:#fff;font-size:13px}
+  .full{grid-column:1/-1}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}
+  .context{background:var(--brand-soft);border:1px solid var(--brand);border-radius:6px;padding:12px;font-size:12px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><img src="logo.png" alt="Azercell"> Subscriber 360</div>
+  <input class="top-search" placeholder="Search subscribers, MSISDN, SIM, tariffs…" disabled>
+  <span style="margin-left:auto;font-size:13px">Demo agent</span>
+</div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-item active">Customer 360</div>
+    <div class="nav-item">Service requests</div>
+    <div class="nav-item">Lines & SIMs</div>
+    <div class="nav-item">Billing</div>
+    <div class="nav-item">Interactions</div>
+    <div class="nav-item">Knowledge</div>
+  </aside>
+  <main>
+    <section class="record-header">
+      <div class="record-title">
+        <h1><span id="customerName"></span> · <span id="customerId"></span></h1>
+        <div style="font-size:13px;color:var(--muted)">CRM <span id="crmId"></span> · Personal subscriber</div>
+      </div>
+      <div><span class="badge normal" id="authBadge"></span><span class="badge" id="priorityBadge"></span></div>
+    </section>
+    <div class="grid">
+      <div>
+        <section class="card">
+          <div class="card-title">Handover from Leyla (virtual assistant)</div>
+          <div class="card-body fields">
+            <div class="field"><label>Intent</label><div class="value" id="intent"></div></div>
+            <div class="field"><label>Transfer reason</label><div class="value" id="escalation"></div></div>
+            <div class="field full"><label>Subscriber request</label><div class="value" id="request"></div></div>
+            <div class="field full"><label>Actions completed</label><div class="value" id="actions"></div></div>
+            <div class="field full"><label>Handover summary</label><div class="value" id="summary"></div></div>
+          </div>
+        </section>
+        <section class="card" style="margin-top:18px">
+          <div class="card-title">Plans, lines & devices</div>
+          <div class="card-body">
+            <table>
+              <thead><tr><th>Product</th><th>MSISDN / ref</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td id="line1"></td><td id="ref1"></td><td id="st1"></td></tr>
+                <tr><td id="line2"></td><td id="ref2"></td><td id="st2"></td></tr>
+                <tr><td>Smartphone instalment (iPhone 15)</td><td>INST-402817</td><td>Active · next 64.00 AZN</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div>
+        <section class="card">
+          <div class="card-title">Subscriber profile</div>
+          <div class="card-body fields" style="grid-template-columns:1fr">
+            <div class="field"><label>Billing account</label><div class="value" id="billing"></div></div>
+            <div class="field"><label>Registered mobile</label><div class="value" id="phone"></div></div>
+            <div class="field"><label>Email</label><div class="value" id="email"></div></div>
+            <div class="field"><label>Azercell app</label><div class="value" id="app"></div></div>
+          </div>
+        </section>
+        <section class="card" style="margin-top:18px">
+          <div class="card-title">Genesys context</div>
+          <div class="card-body"><div class="context">
+            <strong>Interaction</strong><br><span id="interactionId"></span><br><br>
+            <strong>Correlation</strong><br><span id="correlationId"></span>
+          </div></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function qp(n,f){const v=new URLSearchParams(location.search).get(n);return v==null||v===''?f:v;}
+const d={
+  customerId: qp('customer_id','402817'),
+  firstName: qp('customer_first_name','Rashad'),
+  lastName: qp('customer_last_name','Mammadov'),
+  crm: qp('crm_contact_id','CRM-402817'),
+  phone: qp('customer_phone','+994 50 000 00 01'),
+  email: qp('customer_email','rashad.mammadov@example.com'),
+  billing: qp('account_ref','AZ00AZRC00000040281701'),
+  line1: qp('product_name','Alfa Plan 25GB postpaid line'),
+  ref1: '···7315',
+  st1: qp('product_status','ACTIVE'),
+  line2: qp('product2_name','DigiMax 10GB data line'),
+  ref2: '···4482',
+  st2: qp('product2_status','INACTIVE'),
+  app: qp('app_status','LOCKED'),
+  auth: qp('authentication_status','DEMO_NO_OTP'),
+  intent: qp('detected_intent','LOST_STOLEN_CARD').replace('LOST_STOLEN_CARD','Lost or stolen SIM'),
+  escalation: qp('escalation_reason','CUSTOMER_REQUESTED_AGENT'),
+  priority: qp('transfer_priority','NORMAL'),
+  request: qp('customer_request','Subscriber reports lost SIM and asked for a live advisor.'),
+  actions: qp('actions_completed','Demo greeting; empathy for lost SIM; offered transfer.'),
+  summary: qp('conversation_summary','English demo, no OTP. Rashad reported a lost SIM; Leyla offered live advisor transfer.'),
+  interactionId: qp('conversation_id','—'),
+  correlationId: qp('correlation_id','—'),
+};
+const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+set('customerName',`${d.firstName} ${d.lastName}`.trim());
+set('customerId',d.customerId);
+set('crmId',d.crm);
+set('authBadge','Verification: '+d.auth);
+set('priorityBadge','Priority: '+d.priority);
+['billing','phone','email','app','intent','escalation','request','actions','summary','interactionId','correlationId','line1','ref1','st1','line2','ref2','st2'].forEach(k=>{
+  const map={billing:d.billing,phone:d.phone,email:d.email,app:d.app,intent:d.intent,escalation:d.escalation,request:d.request,actions:d.actions,summary:d.summary,interactionId:d.interactionId,correlationId:d.correlationId,line1:d.line1,ref1:d.ref1,st1:d.st1,line2:d.line2,ref2:d.ref2,st2:d.st2};
+  set(k,map[k]);
+});
+document.getElementById('priorityBadge').classList.add(d.priority==='URGENT'?'urgent':'normal');
+</script>
+</body>
+</html>
