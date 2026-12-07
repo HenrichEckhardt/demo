@@ -1,12 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Azercell prepaid tariffs (demo)</title>
-  <meta http-equiv="refresh" content="0;url=./azercell-prepaid-offline/index.html">
-  <link rel="canonical" href="./azercell-prepaid-offline/index.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepaid tariffs | Azercell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#702BAA;--blue:#315EA8;--text:#1a1a1a;--muted:#5c5c5c;--line:#e8e8e8;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--purple);text-decoration:none}
+.topbar{background:#f5f5f5;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.topbar .in{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:20px;justify-content:flex-end}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
+.hdr{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:28px}
+.hdr img{height:36px;width:auto}
+.hdr nav{display:flex;flex-wrap:wrap;gap:18px;font-size:15px;font-weight:500}
+.hdr nav a{color:var(--text)}
+.hdr .sp{flex:1}
+.hdr .appbtn{background:var(--purple);color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;font-weight:500}
+.breadcrumb{max-width:1200px;margin:0 auto;padding:16px 20px;font-size:13px;color:var(--muted)}
+.breadcrumb a{color:var(--muted)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 48px}
+h1{font-size:36px;font-weight:700;margin:0 0 8px}
+.lead{color:var(--muted);font-size:17px;line-height:1.55;max-width:720px;margin:0 0 32px}
+.digimax{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin:24px 0 40px;padding:28px;background:linear-gradient(135deg,#f3ebfa,#eef3fb);border-radius:16px}
+.digimax h2{font-size:28px;margin:0 0 8px;color:var(--purple)}
+.digimax p{margin:0;color:var(--muted);line-height:1.5}
+.digimax img{width:100%;border-radius:12px;box-shadow:0 8px 24px rgba(112,43,170,.15)}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin:32px 0}
+.pack{border:1px solid var(--line);border-radius:14px;padding:22px 20px;background:#fff;transition:box-shadow .2s}
+.pack:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.pack .badge{display:inline-block;background:var(--purple);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:12px;margin-bottom:12px}
+.pack h3{margin:0 0 14px;font-size:22px}
+.pack .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.pack .row span{color:var(--muted)}
+.pack .sub{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.45}
+.pack img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:14px;background:#f4f4f4}
+.h2{font-size:26px;font-weight:700;margin:48px 0 16px}
+.info{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:16px 0;font-size:15px;line-height:1.6;color:#333}
+.info h3{margin:0 0 10px;font-size:17px}
+.alfa{margin:40px 0;padding:28px;border-radius:16px;background:linear-gradient(120deg,var(--purple),var(--blue));color:#fff}
+.alfa h2{margin:0 0 10px;font-size:26px}
+.alfa p{margin:0 0 16px;opacity:.95;line-height:1.5}
+.alfa a{display:inline-block;background:#fff;color:var(--purple);padding:10px 18px;border-radius:22px;font-weight:500}
+footer{margin-top:64px;background:#2b2b2b;color:#ccc;font-size:13px;line-height:1.7;padding:40px 20px}
+footer .in{max-width:1200px;margin:0 auto}
+.demo-note{margin-top:24px;padding-top:16px;border-top:1px solid #444;font-size:12px;color:#888}
+.spacer{height:480px}
+@media(max-width:900px){.digimax{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <p>Redirecting to <a href="./azercell-prepaid-offline/index.html">Azercell prepaid demo</a>…</p>
+<div class="topbar"><div class="in"><span>EN</span><span>Azercell app</span><span>Kabinetim</span></div></div>
+<header>
+  <div class="hdr">
+    <a href="#"><img src="https://api-cdn.mypurecloud.ie/response-assets/v2/uploads/5be926ed-4f1c-42d7-bf4a-843e4ee2adc3/59ca6d78-a647-46f0-8270-28d58f130080.580d7cb1-5c1c-4647-bcd8-4b556a72e615.png" alt="Azercell"></a>
+    <nav>
+      <a href="#">Personal</a>
+      <a href="#">Business</a>
+      <a href="#">Plans and services</a>
+      <a href="#">Roaming</a>
+      <a href="#">Support</a>
+    </nav>
+    <span class="sp"></span>
+    <a class="appbtn" href="#">Azercell app</a>
+  </div>
+</header>
+<nav class="breadcrumb">
+  <a href="#">Personal</a> / <a href="#">Plans and services</a> / <a href="#">Mobile tariffs</a> / <strong>Prepaid</strong>
+</nav>
+<main class="wrap">
+  <h1>Prepaid</h1>
+  <p class="lead">Choose a DigiMax pack for internet, countrywide minutes and SMS. Activate via SMS to <strong>7575</strong> or in the Azercell app.</p>
+
+  <section class="digimax">
+    <div>
+      <h2>DigiMax Prepaid</h2>
+      <p>With your rhythm! Bundled internet, countrywide calls and messaging for 1, 7, 14 or 28 days.</p>
+    </div>
+    <img src="https://api-cdn.mypurecloud.ie/response-assets/v2/uploads/5be926ed-4f1c-42d7-bf4a-843e4ee2adc3/1a30e7b2-a781-4004-a3da-e2b5fc03d1e6.eb422715-499e-478d-a530-9456bd41de6b.png" alt="DigiMax prepaid" loading="lazy">
+  </section>
+
+  <h2 class="h2">DigiMax packs</h2>
+  <div class="pack-grid" id="packs"></div>
+
+  <section class="alfa">
+    <h2>Alfa Plan (postpaid)</h2>
+    <p>12GB internet and 1,200 countrywide minutes. Call center access on *1111 / 6565 for Alfa subscribers.</p>
+    <a href="#">View postpaid tariffs on azercell.com</a>
+  </section>
+
+  <h2 class="h2">Additional information</h2>
+  <div class="info">
+    <h3>For the attention of Azercell subscribers</h3>
+    <p>The usage opportunities provided within the framework of Azercell tariffs are intended only for personal use. Using the relevant opportunity for other purposes (sending advertising and SPAM text messages, using other devices not considered suitable for use by law, providing illegal telecommunication services, and obtaining income other than meeting personal needs) is prohibited.</p>
+  </div>
+  <div class="info">
+    <h3>Tariff change</h3>
+    <p>It is possible to change the current tariff through Kabinetim, the Azercell mobile app, or at Azercell Exclusive offices.</p>
+  </div>
+  <div class="spacer" aria-hidden="true"></div>
+</main>
+<footer>
+  <div class="in">
+    <strong>Azercell Telecom LLC</strong><br>
+    Call center 24/7: 6565 · Alfa Plan: *1111<br>
+    <a href="https://www.azercell.com/" style="color:#aaa">www.azercell.com</a>
+    <p class="demo-note">Genesys Cloud customer demo page. Layout and tariff wording follow the public English prepaid page; not the live production site. Official tariffs: azercell.com.</p>
+  </div>
+</footer>
+<script>
+const PACKS = [{"title": "DigiMax 1 day", "rows": [["Internet", "300MB"], ["Countrywide calls", "30 min"], ["Countrywide SMS", "15 SMS"]], "activate": "To subscribe send \"D1\" to 7575. Usage period 1 day.", "image": ""}, {"title": "DigiMax 5GB", "rows": [["Internet", "5GB"], ["Countrywide calls", "300 min"], ["Countrywide SMS", "150 SMS"]], "activate": "To subscribe send \"D5\" to 7575. Usage period 28 days.", "image": "https://api-cdn.mypurecloud.ie/response-assets/v2/uploads/5be926ed-4f1c-42d7-bf4a-843e4ee2adc3/1a30e7b2-a781-4004-a3da-e2b5fc03d1e6.eb422715-499e-478d-a530-9456bd41de6b.png"}, {"title": "DigiMax 10GB", "rows": [["Internet", "10GB"], ["Countrywide calls", "600 min"], ["Social media", "1GB"], ["WhatsApp", "1GB"]], "activate": "To subscribe send \"D10\" to 7575. Usage period 28 days.", "image": "https://api-cdn.mypurecloud.ie/response-assets/v2/uploads/5be926ed-4f1c-42d7-bf4a-843e4ee2adc3/510b0f2e-628b-4800-bd13-9e23301762a5.4c9896d2-e86f-4e48-8074-5a5c124d3ee9.png"}, {"title": "DigiMax 25GB", "rows": [["Internet", "25GB"], ["Countrywide calls", "1,500 min"], ["Social media", "3GB"], ["WhatsApp", "3GB"]], "activate": "To subscribe send \"D25\" to 7575. Usage period 28 days.", "image": "https://api-cdn.mypurecloud.ie/response-assets/v2/uploads/5be926ed-4f1c-42d7-bf4a-843e4ee2adc3/9a5b89d2-b5cb-4485-b642-c66b96911d8e.81018b5e-eb9c-44a1-aa0b-c693bf9007ce.png"}];
+const grid = document.getElementById('packs');
+PACKS.forEach((p) => {
+  const el = document.createElement('article');
+  el.className = 'pack';
+  el.innerHTML =
+    (p.image ? '<img src="' + p.image + '" alt="">' : '') +
+    '<span class="badge">DigiMax</span><h3>' + p.title + '</h3>' +
+  strings(p) + '<p class="sub">' + p.activate + '</p>';
+  grid.appendChild(el);
+});
+function strings(p) {
+  return (p.rows || []).map((r) => '<div class="row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>').join('');
+}
+document.documentElement.style.scrollBehavior = 'smooth';
+</script>
+
+    <script type="text/javascript" charset="utf-8">
+        (function (g, e, n, es, ys) {
+            g['_genesysJs'] = e;
+            g[e] = g[e] || function () { (g[e].q = g[e].q || []).push(arguments); };
+            g[e].t = 1 * new Date();
+            g[e].c = es;
+            ys = document.createElement('script');
+            ys.async = 1;
+            ys.src = n;
+            ys.charset = 'utf-8';
+            document.head.appendChild(ys);
+        })(window, 'Genesys', 'https://apps.mypurecloud.ie/genesys-bootstrap/genesys.min.js', {
+            environment: 'prod-euw1',
+            deploymentId: 'd76d85e4-8690-4823-8e7d-92f27c038eb6'
+        });
+    </script>
+    <script type="text/javascript" charset="utf-8">
+    (function () {
+        var email = 'rashad.mammadov@example.com', cid = '402817', first = 'Rashad', last = 'Mammadov';
+        var SCROLL_EVENT = 'scrolled_50_percent';
+        var THRESHOLD = 50;
+        var COOLDOWN_MS = 300000;
+        var STORAGE_KEY = 'azercell_gpe_scroll_v1';
+        var debug = /genesysDemoDebug=1/.test(location.search);
+        function log() { if (debug) console.log.apply(console, ['[AZ demo]'].concat([].slice.call(arguments))); }
+        function G() { return window.Genesys && window.Genesys.apply(window, arguments); }
+        function loadState() {
+            try {
+                var raw = sessionStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : { scrollSent: false, chatEndedAt: 0 };
+            } catch (e) { return { scrollSent: false, chatEndedAt: 0 }; }
+        }
+        function saveState(st) {
+            try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+        }
+        var st = loadState();
+        function canFireScroll() {
+            if (st.scrollSent) return false;
+            if (st.chatEndedAt && (Date.now() - st.chatEndedAt) < COOLDOWN_MS) return false;
+            return true;
+        }
+        function setAttrs() {
+            var attrs = { CustomerEmailAddress: email, CustomerId: cid };
+            G('command', 'Database.set', { messaging: { customAttributes: attrs } },
+                function () { log('Database.set ok', attrs); },
+                function (e) { console.warn('[AZ demo] Database.set failed', e); });
+            try {
+                G('command', 'Journey.identify', {
+                    externalId: cid,
+                    customAttributes: { email: email, firstName: first, lastName: last }
+                });
+            } catch (e) { log('Journey.identify', e); }
+        }
+        function wireIdentity() {
+            G('subscribe', 'Database.ready', setAttrs);
+            G('subscribe', 'Messenger.ready', setAttrs);
+            G('subscribe', 'MessagingService.started', setAttrs);
+            G('subscribe', 'MessagingService.restored', setAttrs);
+            setAttrs();
+            var tries = 0;
+            var timer = setInterval(function () {
+                setAttrs();
+                if (++tries > 20) clearInterval(timer);
+            }, 500);
+        }
+        function onScroll() {
+            if (!canFireScroll()) return;
+            var d = document.documentElement;
+            var h = Math.max(d.scrollHeight, (document.body && document.body.scrollHeight) || 0);
+            if (!h) return;
+            if (((window.scrollY || d.scrollTop) + window.innerHeight) / h * 100 < THRESHOLD) return;
+            st.scrollSent = true;
+            saveState(st);
+            try {
+                G('command', 'Journey.trackScrollDepth', {
+                    scrollDepthEvents: [{
+                        percentage: THRESHOLD,
+                        eventName: SCROLL_EVENT,
+                        customAttributes: { pageUrl: location.href }
+                    }]
+                });
+                log('scroll GPE event fired', SCROLL_EVENT);
+            } catch (e) {
+                st.scrollSent = false;
+                saveState(st);
+            }
+        }
+        function onChatEnded(label) {
+            st.scrollSent = false;
+            st.chatEndedAt = Date.now();
+            saveState(st);
+            log('scroll trigger reset after chat', label, 'retry after', COOLDOWN_MS / 1000, 's');
+        }
+        function wireScrollReset() {
+            ['MessagingService.completed', 'MessagingService.conversationEnded',
+             'MessagingService.conversationCleared'].forEach(function (ev) {
+                G('subscribe', ev, function () { onChatEnded(ev); });
+            });
+            G('subscribe', 'Messenger.closed', function () {
+                if (st.scrollSent) onChatEnded('Messenger.closed');
+            });
+        }
+        wireIdentity();
+        G('subscribe', 'Journey.ready', function () {
+            setAttrs();
+            wireScrollReset();
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+            log('Journey ready; cooldown ms', COOLDOWN_MS);
+        });
+    })();
+    </script>
+
 </body>
 </html>
